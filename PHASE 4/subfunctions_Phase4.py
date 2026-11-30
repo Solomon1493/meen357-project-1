@@ -268,8 +268,8 @@ def define_edl_system():
     rover = define_rover()
         
     # pack everything together and clean up subdicts.
-    edl_system = {'altitude' : np.NaN,   # system state variable that is updated throughout simulation
-                  'velocity' : np.NaN,   # system state variable that is updated throughout simulation
+    edl_system = {'altitude' : np.nan,   # system state variable that is updated throughout simulation
+                  'velocity' : np.nan,   # system state variable that is updated throughout simulation
                   'num_rockets' : 8,     # system level parameter
                   'volume' :150,         # system level parameter
                   'parachute' : parachute,
@@ -917,7 +917,7 @@ def battenergy(t,v,rover):
     
     # integrate to calculate energy    
     #E_motor = simpson(P_batt, t)
-    E_motor = np.trapz(P_batt,t)
+    E_motor = np.trapezoid(P_batt,t)
     E = 6*E_motor # 6 wheels, each with a dedicated motor
     
     return E
@@ -947,7 +947,7 @@ def rover_dynamics(t, y, rover, planet, experiment):
         raise Exception('t input must be a scalar.')
     elif isinstance(t, np.ndarray):
         if len(t) == 1:
-            t = float(t) # make a scalar
+            t = float(t[0]) # make a scalar
         else:
             raise Exception('t input must be a scalar.')
     
@@ -979,7 +979,7 @@ def rover_dynamics(t, y, rover, planet, experiment):
     F = F_net(omega, terrain_angle, rover, planet, experiment['Crr'])
     
     m = get_mass_rover(rover)
-    accel = float(F/m)
+    accel = float(F[0]/m)
     dydt = np.array([accel, v], dtype = float)
     
     return dydt
