@@ -24,7 +24,7 @@ MAX_MODULES   = 40      # give up on a battery type past this
 
 # continuous variables held fixed for the screen:
 # [parachute D, wheel r, chassis mass, d2, fuel mass]
-X_BASE = [19.0, 0.55, None, 0.07, 250.0]   # chassis mass filled in per material
+X_BASE = [19.0, 0.5, None, 0.07, 250.0]   # chassis mass filled in per material
 
 TMAX = 5000
 OUT_FILE = 'sweep_results.csv'
