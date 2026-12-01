@@ -159,7 +159,7 @@ if feasible:
     fbest = res.fun
 else:  # nonsense to let us know this did not work
     xbest = [99999, 99999, 99999, 99999, 99999]
-    fval = [99999]
+    fval = 99999
     raise Exception('Solution not feasible, exiting code...')
     sys.exit()
 
@@ -182,11 +182,11 @@ edl_system['rocket']['fuel_mass'] = xbest[4]
 # These lines save your design for submission for the rover competition.
 # You will want to change them to match your team information.
 
-edl_system['team_name'] = 'FunTeamName'  # change this to something fun for your team (or just your team number)
-edl_system['team_number'] = 99    # change this to your assigned team number (also change it below when saving your pickle file)
+edl_system['team_name'] = 'SOA Engineering'  # change this to something fun for your team (or just your team number)
+edl_system['team_number'] = 26    # change this to your assigned team number (also change it below when saving your pickle file)
 
 # This will create a file that you can submit as your competition file.
-with open('FA26_Sec501_Team99.pickle', 'wb') as handle:
+with open('FA26_Sec501_Team26.pickle', 'wb') as handle:
     pickle.dump(edl_system, handle, protocol=pickle.HIGHEST_PROTOCOL)
 # *****************************************************************************
 
