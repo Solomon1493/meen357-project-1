@@ -1,0 +1,10 @@
+method,chassis,motor,battery,n_modules,start,D,r,m_chassis,d2,fuel,time_total,feasible,n_evals,seconds
+SLSQP,magnesium,speed,LiFePO4,5,1,14.0058,0.6843,251.2103,0.0501,232.4361,485.9,True,162,62
+SLSQP,magnesium,speed,LiFePO4,5,2,14.5662,0.6972,250.0074,0.05,285.9766,393.1,False,281,144
+SLSQP,magnesium,speed,LiFePO4,5,3,15.3595,0.6999,250.0,0.05,289.9827,396.3,False,93,76
+SLSQP,magnesium,speed,NiMH,7,1,15.1714,0.6991,250.7506,0.0501,289.7834,396.1,False,254,89
+SLSQP,magnesium,speed,NiMH,7,2,14.5393,0.6408,387.2773,0.0576,272.051,536.6,False,628,325
+SLSQP,magnesium,speed,NiMH,7,3,18.9937,0.6994,250.3317,0.0501,100.1374,1034.9,True,307,424
+SLSQP,magnesium,speed_he,NiMH,6,1,14.0004,0.6997,250.5846,0.0501,235.2685,399.8,False,174,66
+SLSQP,magnesium,speed_he,NiMH,6,2,14.0018,0.6496,399.4462,0.058,269.2919,535.7,False,602,877
+SLSQP,magnesium,speed_he,NiMH,6,3,14.0,0.3445,629.719,0.05,100.0,1177.7,False,18,428
