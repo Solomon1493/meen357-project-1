@@ -8,7 +8,7 @@ from define_experiment import *
 
 METHOD = 'trust-constr'
 
-#Combinations to optimize: (chassis, motor, battery, number of modules).
+#Combinations to optimize: (chassis, motor, battery, number of modules)
 #Copied from finalists.csv (output of run_tests.py)
 CANDIDATES = [
     ('magnesium', 'speed',    'LiFePO4', 5),
@@ -39,7 +39,7 @@ experiment, end_event = experiment1()
 
 
 def run_optimizer(obj_f, cons_f, x0):
-    nonlinear_constraint = NonlinearConstraint(cons_f, -np.inf, 0)   #trust-constr wants <= 0
+    nonlinear_constraint = NonlinearConstraint(cons_f, -np.inf, 0)  
     return minimize(obj_f, x0, method='trust-constr', constraints=nonlinear_constraint,
                     bounds=bounds, options={'maxiter': 15})
 

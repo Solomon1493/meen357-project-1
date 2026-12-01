@@ -8,7 +8,7 @@ from define_experiment import *
 
 METHOD = 'differential_evolution'
 
-#Combinations to optimize: (chassis, motor, battery, number of modules).
+#Combinations to optimize: (chassis, motor, battery, number of modules)
 #Copied from finalists.csv (output of run_tests.py)
 CANDIDATES = [
     ('magnesium', 'speed',    'LiFePO4', 5),
@@ -37,9 +37,8 @@ experiment, end_event = experiment1()
 
 
 def run_optimizer(obj_f, cons_f, x0):
-    nonlinear_constraint = NonlinearConstraint(cons_f, -np.inf, 0)   #DE wants <= 0
-    return differential_evolution(obj_f, bounds, constraints=nonlinear_constraint,
-                                  popsize=8, maxiter=15, seed=1, polish=False, x0=x0)
+    nonlinear_constraint = NonlinearConstraint(cons_f, -np.inf, 0) 
+    return differential_evolution(obj_f, bounds, constraints=nonlinear_constraint, popsize = 8, maxiter = 15, seed = 2, polish = False, x0=x0)
 
 
 OUT_FILE = f'results_{METHOD}.csv'
@@ -47,7 +46,6 @@ HEADER = ['test', 'run_started', 'method', 'chassis', 'motor', 'battery', 'n_mod
           'start', 'D', 'r', 'm_chassis', 'd2', 'fuel',
           'time_total', 'feasible', 'n_evals', 'seconds']
 
-# This run's test number = one more than the last test already in the file
 test_num = 1
 if os.path.exists(OUT_FILE) and os.path.getsize(OUT_FILE) > 0:
     with open(OUT_FILE) as f:
@@ -56,7 +54,6 @@ if os.path.exists(OUT_FILE) and os.path.getsize(OUT_FILE) > 0:
         test_num = int(old_rows[-1][0]) + 1
 run_started = time.strftime('%Y-%m-%d %H:%M')
 
-# 'a' = append: add to the end of the file instead of overwriting it
 write_header = not os.path.exists(OUT_FILE) or os.path.getsize(OUT_FILE) == 0
 with open(OUT_FILE, 'a', newline='') as file:
     writer = csv.writer(file)

@@ -8,7 +8,7 @@ from define_experiment import *
 
 METHOD = 'COBYLA'
 
-#Combinations to optimize: (chassis, motor, battery, number of modules).
+#Combinations to optimize: (chassis, motor, battery, number of modules)
 #Copied from finalists.csv (output of run_tests.py)
 CANDIDATES = [
     ('magnesium', 'speed',    'LiFePO4', 5),
@@ -39,7 +39,7 @@ experiment, end_event = experiment1()
 
 
 def run_optimizer(obj_f, cons_f, x0):
-    ineq_cons = {'type': 'ineq', 'fun': lambda x: -cons_f(x)}   #COBYLA wants >= 0
+    ineq_cons = {'type': 'ineq', 'fun': lambda x: -cons_f(x)}   
     return minimize(obj_f, x0, method='COBYLA', constraints=ineq_cons,
                     bounds=bounds, options={'maxiter': 200})
 
@@ -58,7 +58,6 @@ if os.path.exists(OUT_FILE) and os.path.getsize(OUT_FILE) > 0:
         test_num = int(old_rows[-1][0]) + 1
 run_started = time.strftime('%Y-%m-%d %H:%M')
 
-# 'a' = append: add to the end of the file instead of overwriting it
 write_header = not os.path.exists(OUT_FILE) or os.path.getsize(OUT_FILE) == 0
 with open(OUT_FILE, 'a', newline='') as file:
     writer = csv.writer(file)

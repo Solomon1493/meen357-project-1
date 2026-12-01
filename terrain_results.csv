@@ -1,0 +1,31 @@
+design,terrain,finished,time_rover,energy_used,capacity,battery_ok
+SLSQP 485.9,experiment1,True,357.3,374164,453600,True
+SLSQP 485.9,slopes x1.5,True,377.5,483685,453600,False
+SLSQP 485.9,slopes x2,True,401.2,613590,453600,False
+SLSQP 485.9,slopes x3,True,464.2,963457,453600,False
+SLSQP 485.9,reversed,True,357.0,372620,453600,True
+SLSQP 485.9,random 1,True,368.6,444451,453600,True
+SLSQP 485.9,random 2,True,348.2,329600,453600,True
+SLSQP 485.9,random 3,True,379.3,498582,453600,False
+SLSQP 485.9,random 4,True,366.8,430433,453600,True
+SLSQP 485.9,random 5,True,378.1,487508,453600,False
+DE 490.1,experiment1,True,354.4,376149,453600,True
+DE 490.1,slopes x1.5,True,374.9,487600,453600,False
+DE 490.1,slopes x2,True,399.2,620436,453600,False
+DE 490.1,slopes x3,True,464.3,982473,453600,False
+DE 490.1,reversed,True,354.1,374530,453600,True
+DE 490.1,random 1,True,366.0,448377,453600,True
+DE 490.1,random 2,True,345.2,330993,453600,True
+DE 490.1,random 3,True,376.8,502841,453600,False
+DE 490.1,random 4,True,364.1,433106,453600,True
+DE 490.1,random 5,True,375.5,491315,453600,False
+DE NiMH x10,experiment1,True,355.4,381485,648000,True
+DE NiMH x10,slopes x1.5,True,376.4,495545,648000,True
+DE NiMH x10,slopes x2,True,401.3,632024,648000,True
+DE NiMH x10,slopes x3,True,468.8,1007650,648000,False
+DE NiMH x10,reversed,True,355.1,379817,648000,True
+DE NiMH x10,random 1,True,367.4,455425,648000,True
+DE NiMH x10,random 2,True,346.0,335421,648000,True
+DE NiMH x10,random 3,True,378.3,511220,648000,True
+DE NiMH x10,random 4,True,365.3,439827,648000,True
+DE NiMH x10,random 5,True,377.0,499199,648000,True

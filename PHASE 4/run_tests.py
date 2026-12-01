@@ -24,11 +24,11 @@ BATTERIES = ['LiFePO4', 'NiMH', 'NiCD', 'PbAcid-1', 'PbAcid-2', 'PbAcid-3']
 
 MIN_STRENGTH  = 40000
 MAX_COST      = 7.2e6
-MAX_LAND_V    = 1.0     # [m/s]
-ENERGY_MARGIN = 0.20    # battery sized for 20% more energy than experiment1 needs
+MAX_LAND_V    = 1.0     #[m/s]
+ENERGY_MARGIN = 0.20    #battery sized for 20% more energy than experiment1 needs
 MAX_MODULES   = 40
 
-# [parachute D, wheel r, chassis mass, d2, fuel mass]; chassis mass set per material
+#[parachute D, wheel r, chassis mass, d2, fuel mass]
 X_BASE = [15.0, 0.7, None, 0.05, 250.0]
 
 N_FINALISTS = 4
@@ -44,7 +44,7 @@ mission_events = define_mission_events()
 experiment, end_event = experiment1()
 
 
-# ---------------------------------------------------------------- helpers
+#the actual system
 def build_system(chassis, motor, battery, n_modules):
     """Fresh system every time: define_motor scales arrays in place."""
     edl = define_edl_system()
@@ -83,7 +83,7 @@ def rover_eval(edl, x):
         'energy_used': tel['battery_energy'],
         'capacity':    edl['rover']['power_subsys']['battery']['capacity'],
         'strength':    x[2] * edl['rover']['chassis']['specific_strength'],
-        'cost':        get_cost_edl(edl),   # approximate until D and fuel are tuned
+        'cost':        get_cost_edl(edl),   #approximate for now until D and fuel are tuned
     }
 
 
@@ -103,7 +103,7 @@ def size_battery(chassis, motor, battery, x):
     for _ in range(5):
         r = rover_eval(build_system(chassis, motor, battery, n), x)
         if r['distance'] < end_event['max_distance'] - 1e-6:
-            return n, r                      # stalls regardless of battery size
+            return n, r                      #stalls regardless of battery size
         n_needed = math.ceil(r['energy_used'] * (1 + ENERGY_MARGIN) / j_per_module)
         if n_needed > MAX_MODULES:
             return n_needed, None
@@ -149,7 +149,7 @@ def evaluate_full(chassis, motor, battery, n, x):
     return r
 
 
-# ---------------------------------------------------------------- stage 1: discrete screen
+#part 1: intial screen of candidates
 t_start = clock.time()
 rows = []
 for chassis in CHASSIS:
@@ -187,8 +187,8 @@ with open(SWEEP_FILE, 'w', newline='') as f:
     w.writerows(rows)
 print(f"\nStage 1 done in {clock.time() - t_start:.0f} s -> {SWEEP_FILE}")
 
-# ---------------------------------------------------------------- stage 2: tune landing for finalists
-ok = sorted([r for r in rows if r['status'] == 'ok'], key=lambda r: r['time_rover'])
+#part 2: tune landing for finalists
+ok = sorted([r for r in rows if r['status'] == 'ok'], key = lambda r: r['time_rover'])
 finalists = []
 for rank, row in enumerate(ok[:N_FINALISTS], start=1):
     c, m, b, n = row['chassis'], row['motor'], row['battery'], row['n_modules']
