@@ -1,4 +1,5 @@
 import csv
+import os
 import time
 import numpy as np
 from scipy.optimize import minimize, differential_evolution, Bounds, NonlinearConstraint
@@ -15,8 +16,8 @@ CANDIDATES = [
     ('magnesium', 'speed_he', 'NiMH',    6),
 ]
 
-#Starting points: [parachute diameter, wheel radius, chassis mass, d2, fuel mass]
-#The first: best grid point from run_tests.py, everything else just evenly spaced within the boudns
+#Starting point: [parachute diameter, wheel radius, chassis mass, d2, fuel mass]
+#DE searches the whole bounds with its own random population, so one start is enough
 STARTS = [
     [14.0, 0.70, 250.0, 0.050, 225.0],
 ]
@@ -36,16 +37,31 @@ experiment, end_event = experiment1()
 
 
 def run_optimizer(obj_f, cons_f, x0):
-    nonlinear_constraint = NonlinearConstraint(cons_f, -np.inf, 0)
+    nonlinear_constraint = NonlinearConstraint(cons_f, -np.inf, 0)   #DE wants <= 0
     return differential_evolution(obj_f, bounds, constraints=nonlinear_constraint,
                                   popsize=8, maxiter=15, seed=1, polish=False, x0=x0)
 
 
-with open(f'results_{METHOD}.csv', 'w', newline='') as file:
+OUT_FILE = f'results_{METHOD}.csv'
+HEADER = ['test', 'run_started', 'method', 'chassis', 'motor', 'battery', 'n_modules',
+          'start', 'D', 'r', 'm_chassis', 'd2', 'fuel',
+          'time_total', 'feasible', 'n_evals', 'seconds']
+
+# This run's test number = one more than the last test already in the file
+test_num = 1
+if os.path.exists(OUT_FILE) and os.path.getsize(OUT_FILE) > 0:
+    with open(OUT_FILE) as f:
+        old_rows = list(csv.reader(f))
+    if len(old_rows) > 1:
+        test_num = int(old_rows[-1][0]) + 1
+run_started = time.strftime('%Y-%m-%d %H:%M')
+
+# 'a' = append: add to the end of the file instead of overwriting it
+write_header = not os.path.exists(OUT_FILE) or os.path.getsize(OUT_FILE) == 0
+with open(OUT_FILE, 'a', newline='') as file:
     writer = csv.writer(file)
-    writer.writerow(['method', 'chassis', 'motor', 'battery', 'n_modules', 'start',
-                     'D', 'r', 'm_chassis', 'd2', 'fuel',
-                     'time_total', 'feasible', 'n_evals', 'seconds'])
+    if write_header:
+        writer.writerow(HEADER)
 
     for chassis, motor, battery, n_modules in CANDIDATES:
         edl_system = define_edl_system()
@@ -68,13 +84,13 @@ with open(f'results_{METHOD}.csv', 'w', newline='') as file:
             x_best = np.clip(res.x, lower, upper)
             feasible = np.max(cons_f(x_best)) <= 1e-6
 
-            writer.writerow([METHOD, chassis, motor, battery, n_modules, start_num,
-                             *np.round(x_best, 4), round(res.fun, 1), feasible,
+            writer.writerow([test_num, run_started, METHOD, chassis, motor, battery, n_modules,
+                             start_num, *np.round(x_best, 4), round(res.fun, 1), feasible,
                              res.nfev, round(time.time() - t0)])
 
             file.flush()   #saves each row
 
-            print(f'{chassis}/{motor}/{battery} x{n_modules}, start {start_num}: '
+            print(f'Test {test_num} | {chassis}/{motor}/{battery} x{n_modules}, start {start_num}: '
                   f'time = {res.fun:.1f} s, feasible = {feasible}, '
                   f'evals = {res.nfev}, {time.time() - t0:.0f} s')
 
