@@ -13,15 +13,12 @@ METHOD = 'SLSQP'
 CANDIDATES = [
     ('magnesium', 'speed',    'LiFePO4', 5),
     ('magnesium', 'speed',    'NiMH',    7),
-    ('magnesium', 'speed_he', 'NiMH',    6),
+    ('magnesium', 'speed',    'NiMH',   10),   #extra battery margin (terrain_test)
 ]
 
-#Starting points: [parachute diameter, wheel radius, chassis mass, d2, fuel mass]
-#The first: best grid point from run_tests.py, everything else just evenly spaced within the boudns
 STARTS = [
-    [14.0, 0.70, 250.0, 0.050, 225.0],
-    [17.0, 0.60, 400.0, 0.070, 200.0],
-    [18.5, 0.40, 600.0, 0.100, 150.0],
+    [14.0,  0.70, 250.0, 0.050, 225.0],   #best grid point from run_tests.py
+    [14.77, 0.70, 256.0, 0.050, 249.0],   #DE's best design
 ]
 
 #Bounds and constraint limits (same as opt edl sys)

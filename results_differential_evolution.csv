@@ -4,3 +4,6 @@ test,run_started,method,chassis,motor,battery,n_modules,start,D,r,m_chassis,d2,f
 1,2026-11-30 23:15,differential_evolution,magnesium,speed_he,NiMH,6,1,14.0,0.7,250.0,0.05,225.0,524.0,True,120,373
 2,2026-12-01 10:42,differential_evolution,magnesium,speed,LiFePO4,5,1,14.0,0.7,250.0,0.05,225.0,521.5,True,107,336
 2,2026-12-01 10:42,differential_evolution,magnesium,speed,NiMH,7,1,14.769,0.6977,256.2928,0.0503,249.0985,490.1,True,199,351
+3,2026-12-01 11:08,differential_evolution,magnesium,speed,LiFePO4,5,1,14.0,0.7,250.0,0.05,225.0,521.5,True,101,359
+3,2026-12-01 11:08,differential_evolution,magnesium,speed,NiMH,7,1,15.276,0.6546,274.1684,0.0506,259.4916,513.5,True,194,370
+3,2026-12-01 11:08,differential_evolution,magnesium,speed_he,NiMH,6,1,14.0,0.7,250.0,0.05,225.0,524.0,True,127,398

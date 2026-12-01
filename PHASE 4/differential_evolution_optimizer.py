@@ -11,9 +11,9 @@ METHOD = 'differential_evolution'
 #Combinations to optimize: (chassis, motor, battery, number of modules)
 #Copied from finalists.csv (output of run_tests.py)
 CANDIDATES = [
-    ('magnesium', 'speed',    'LiFePO4', 5),
-    ('magnesium', 'speed',    'NiMH',    7),
-    ('magnesium', 'speed_he', 'NiMH',    6),
+    ('magnesium', 'speed',    'NiMH', 7),
+    ('magnesium', 'speed',    'NiMH',    9),
+    ('magnesium', 'speed', 'NiMH',    10),
 ]
 
 #Starting point: [parachute diameter, wheel radius, chassis mass, d2, fuel mass]
