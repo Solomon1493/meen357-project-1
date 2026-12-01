@@ -1,14 +1,3 @@
-"""
-opt_SLSQP.py
-
-Runs one optimizer (SLSQP) on our best motor/battery/chassis combinations
-from run_tests.py, starting from a few different points, and saves every
-result to results_SLSQP.csv.
-
-Built from the instructor's opt_edl_sys.py: same objective (obj_fun_time),
-same constraints (constraints_edl_system), same bounds. Each teammate has a
-copy of this file; the only differences are METHOD and run_optimizer().
-"""
 import csv
 import time
 import numpy as np
@@ -18,24 +7,23 @@ from define_experiment import *
 
 METHOD = 'COBYLA'
 
-# Combinations to optimize: (chassis, motor, battery, number of modules).
-# Copied from finalists.csv, the output of run_tests.py.
+#Combinations to optimize: (chassis, motor, battery, number of modules).
+#Copied from finalists.csv (output of run_tests.py)
 CANDIDATES = [
     ('magnesium', 'speed',    'LiFePO4', 5),
     ('magnesium', 'speed',    'NiMH',    7),
     ('magnesium', 'speed_he', 'NiMH',    6),
 ]
 
-# Starting points: [parachute diameter, wheel radius, chassis mass, d2, fuel mass].
-# The first is the best grid point from run_tests.py. The others are spread
-# across the bounds to check whether the optimizer finds the same answer.
+#Starting points: [parachute diameter, wheel radius, chassis mass, d2, fuel mass]
+#The first: best grid point from run_tests.py, everything else just evenly spaced within the boudns
 STARTS = [
     [14.0, 0.70, 250.0, 0.050, 225.0],
     [17.0, 0.60, 400.0, 0.070, 200.0],
     [18.5, 0.40, 600.0, 0.100, 150.0],
 ]
 
-# Bounds and constraint limits (same values as opt_edl_sys.py)
+#Bounds and constraint limits (same as opt edl sys)
 lower = np.array([14, 0.2, 250, 0.05, 100])
 upper = np.array([19, 0.7, 800, 0.12, 290])
 bounds = Bounds(lower, upper)
@@ -62,7 +50,6 @@ with open(f'results_{METHOD}.csv', 'w', newline='') as file:
                      'time_total', 'feasible', 'n_evals', 'seconds'])
 
     for chassis, motor, battery, n_modules in CANDIDATES:
-        # Build the system the same way opt_edl_sys.py does
         edl_system = define_edl_system()
         edl_system = define_chassis(edl_system, chassis)
         edl_system = define_motor(edl_system, motor)
@@ -86,7 +73,9 @@ with open(f'results_{METHOD}.csv', 'w', newline='') as file:
             writer.writerow([METHOD, chassis, motor, battery, n_modules, start_num,
                              *np.round(x_best, 4), round(res.fun, 1), feasible,
                              res.nfev, round(time.time() - t0)])
-            file.flush()   # save each row now, so a crash doesn't lose earlier results
+
+            file.flush()   #saves each row
+            
             print(f'{chassis}/{motor}/{battery} x{n_modules}, start {start_num}: '
                   f'time = {res.fun:.1f} s, feasible = {feasible}, '
                   f'evals = {res.nfev}, {time.time() - t0:.0f} s')
