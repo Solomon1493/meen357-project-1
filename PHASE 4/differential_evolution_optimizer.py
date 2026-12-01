@@ -19,8 +19,6 @@ CANDIDATES = [
 #The first: best grid point from run_tests.py, everything else just evenly spaced within the boudns
 STARTS = [
     [14.0, 0.70, 250.0, 0.050, 225.0],
-    [17.0, 0.60, 400.0, 0.070, 200.0],
-    [18.5, 0.40, 600.0, 0.100, 150.0],
 ]
 
 #Bounds and constraint limits (same as opt edl sys)
@@ -75,7 +73,7 @@ with open(f'results_{METHOD}.csv', 'w', newline='') as file:
                              res.nfev, round(time.time() - t0)])
 
             file.flush()   #saves each row
-            
+
             print(f'{chassis}/{motor}/{battery} x{n_modules}, start {start_num}: '
                   f'time = {res.fun:.1f} s, feasible = {feasible}, '
                   f'evals = {res.nfev}, {time.time() - t0:.0f} s')
