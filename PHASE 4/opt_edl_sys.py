@@ -20,9 +20,9 @@ import sys
 planet = define_planet()
 edl_system = define_edl_system()
 mission_events = define_mission_events()
-edl_system = define_chassis(edl_system,'carbon')
-edl_system = define_motor(edl_system,'base')
-edl_system = define_batt_pack(edl_system,'PbAcid-1', 10)
+edl_system = define_chassis(edl_system,'magnesium')
+edl_system = define_motor(edl_system,'speed_he')
+edl_system = define_batt_pack(edl_system,'NiMH', 12)
 tmax = 5000
 
 # Overrides what might be in the loaded data to establish our desired
@@ -59,7 +59,7 @@ max_batt_energy_per_meter = edl_system['rover']['power_subsys']['battery']['capa
 bounds = Bounds([14, 0.2, 250, 0.05, 100], [19, 0.7, 800, 0.12, 290])
 
 # initial guess
-x0 = np.array([19, .7, 550.0, 0.09, 250.0]) 
+x0 = np.array([14.0, 0.70, 250.0, 0.050, 230.5]) 
 
 # lambda for the objective function
 obj_f = lambda x: obj_fun_time(x,edl_system,planet,mission_events,tmax,
@@ -100,7 +100,7 @@ def callbackF(Xi):  # this is for SLSQP reporting during optimization
 
 ###############################################################################
 #call the trust-constr optimizer --------------------------------------------#
-options = {'maxiter': 5, 
+options = {'maxiter': 1, 
             # 'initial_constr_penalty' : 5.0,
             # 'initial_barrier_parameter' : 1.0,
             'verbose' : 3,
@@ -133,16 +133,16 @@ res = minimize(obj_f, x0, method='trust-constr', constraints=nonlinear_constrain
 # #construct the bounds in the form of constraints
 # cons_cobyla = []
 # for factor in range(len(cobyla_bounds)):
-    # lower, upper = cobyla_bounds[factor]
-    # l = {'type': 'ineq',
-          # 'fun': lambda x, lb=lower, i=factor: x[i] - lb}
-    # u = {'type': 'ineq',
-          # 'fun': lambda x, ub=upper, i=factor: ub - x[i]}
-    # cons_cobyla.append(l)
-    # cons_cobyla.append(u)
-    # cons_cobyla.append(ineq_cons)  # the rest of the constraints
+#     lower, upper = cobyla_bounds[factor]
+#     l = {'type': 'ineq',
+#           'fun': lambda x, lb=lower, i=factor: x[i] - lb}
+#     u = {'type': 'ineq',
+#           'fun': lambda x, ub=upper, i=factor: ub - x[i]}
+#     cons_cobyla.append(l)
+#     cons_cobyla.append(u)
+#     cons_cobyla.append(ineq_cons)  # the rest of the constraints
 # options = {'maxiter': 50, 
-            # 'disp' : True}
+#             'disp' : True}
 # res = minimize(obj_f, x0, method='COBYLA', constraints=cons_cobyla, options=options)
 # end call to the COBYLA optimizer -------------------------------------------#
 ###############################################################################

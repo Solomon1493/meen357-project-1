@@ -1,0 +1,10 @@
+test,run_started,method,chassis,motor,battery,n_modules,start,D,r,m_chassis,d2,fuel,time_total,feasible,n_evals,seconds
+1,2026-12-02 00:00,COBYLA,magnesium,speed,NiMH,12,1,14.0,0.7,251.1503,0.05,230.1004,485.4,True,45,20
+1,2026-12-02 00:00,COBYLA,magnesium,speed,NiMH,12,2,16.9888,0.7,399.9899,0.05,200.0722,816.6,True,39,42
+1,2026-12-02 00:00,COBYLA,magnesium,speed,NiMH,12,3,14.0,0.7,528.1187,0.05,173.5468,655.1,True,87,80
+1,2026-12-02 00:00,COBYLA,magnesium,speed_he,NiMH,12,1,14.0,0.7,251.1503,0.05,230.1004,485.4,True,45,20
+1,2026-12-02 00:00,COBYLA,magnesium,speed_he,NiMH,12,2,16.9888,0.7,399.9899,0.05,200.0722,816.6,True,39,42
+1,2026-12-02 00:00,COBYLA,magnesium,speed_he,NiMH,12,3,14.0,0.7,503.607,0.05,129.4709,827.0,True,62,65
+1,2026-12-02 00:00,COBYLA,magnesium,speed_he,NiMH,6,1,14.0,0.7,250.8819,0.05,232.8718,478.0,True,45,20
+1,2026-12-02 00:00,COBYLA,magnesium,speed_he,NiMH,6,2,17.0754,0.5504,399.0353,0.05,199.9204,897.9,False,57,61
+1,2026-12-02 00:00,COBYLA,magnesium,speed_he,NiMH,6,3,17.8583,0.4237,597.8983,0.05,150.9967,1121.3,False,61,82

@@ -6,11 +6,11 @@ from scipy.optimize import minimize, differential_evolution, Bounds, NonlinearCo
 from subfunctions_Phase4 import *
 from define_experiment import *
 
-METHOD = 'COBYLA'
+method = 'COBYLA'
 
 #Combinations to optimize: (chassis, motor, battery, number of modules)
 #Copied from finalists.csv (output of run_tests.py)
-CANDIDATES = [
+candidates = [
     ('magnesium', 'speed',       'NiMH', 12),
     ('magnesium', 'speed_he',    'NiMH', 12),
     ('magnesium', 'speed_he',    'NiMH', 6),   #extra battery margin (terrain_test)
@@ -18,7 +18,7 @@ CANDIDATES = [
 
 #Starting points: [parachute diameter, wheel radius, chassis mass, d2, fuel mass]
 #The first: best grid point from run_tests.py, everything else just evenly spaced within the boudns
-STARTS = [
+starts = [
     [14.0, 0.70, 250.0, 0.050, 225.0],
     [17.0, 0.60, 400.0, 0.070, 200.0],
     [18.5, 0.40, 600.0, 0.100, 150.0],
@@ -44,12 +44,11 @@ def run_optimizer(obj_f, cons_f, x0):
                     bounds=bounds, options={'maxiter': 200})
 
 
-OUT_FILE = f'results_{METHOD}.csv'
+OUT_FILE = f'results_{method}.csv'
 HEADER = ['test', 'run_started', 'method', 'chassis', 'motor', 'battery', 'n_modules',
           'start', 'D', 'r', 'm_chassis', 'd2', 'fuel',
           'time_total', 'feasible', 'n_evals', 'seconds']
 
-# This run's test number = one more than the last test already in the file
 test_num = 1
 if os.path.exists(OUT_FILE) and os.path.getsize(OUT_FILE) > 0:
     with open(OUT_FILE) as f:
@@ -64,7 +63,7 @@ with open(OUT_FILE, 'a', newline='') as file:
     if write_header:
         writer.writerow(HEADER)
 
-    for chassis, motor, battery, n_modules in CANDIDATES:
+    for chassis, motor, battery, n_modules in candidates:
         edl_system = define_edl_system()
         edl_system = define_chassis(edl_system, chassis)
         edl_system = define_motor(edl_system, motor)
@@ -79,13 +78,13 @@ with open(OUT_FILE, 'a', newline='') as file:
                                    min_strength, max_rover_velocity, max_cost,
                                    max_batt_energy_per_meter), nan=10.0)
 
-        for start_num, x0 in enumerate(STARTS, start=1):
+        for start_num, x0 in enumerate(starts, start=1):
             t0 = time.time()
             res = run_optimizer(obj_f, cons_f, np.array(x0))
             x_best = np.clip(res.x, lower, upper)
             feasible = np.max(cons_f(x_best)) <= 1e-6
 
-            writer.writerow([test_num, run_started, METHOD, chassis, motor, battery, n_modules,
+            writer.writerow([test_num, run_started, method, chassis, motor, battery, n_modules,
                              start_num, *np.round(x_best, 4), round(res.fun, 1), feasible,
                              res.nfev, round(time.time() - t0)])
 
@@ -95,4 +94,4 @@ with open(OUT_FILE, 'a', newline='') as file:
                   f'time = {res.fun:.1f} s, feasible = {feasible}, '
                   f'evals = {res.nfev}, {time.time() - t0:.0f} s')
 
-print(f'Done. Results saved to results_{METHOD}.csv')
+print(f'Done. Results saved to results_{method}.csv')
