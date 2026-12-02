@@ -8,7 +8,8 @@ motors = ['base', 'base_he', 'torque', 'torque_he', 'speed', 'speed_he']
 batteries = ['LiFePO4', 'NiMH', 'NiCD', 'PbAcid-1', 'PbAcid-2', 'PbAcid-3']
 
 #Lightest chassis that meets strength 40000 (strength = specific strength x mass)
-#steel: 40000/100 = 400 kg, magnesium: 40000/250 = 160 kg -> 250 kg (lower bound)
+#steel: 40000/100 = 400 kg
+#magnesium: 40000/250 = 160 kg -> 250 kg (lower bound)
 chassis_mass = {'steel': 400.0, 'magnesium': 250.0}
 
 max_cost = 7.2e6
@@ -20,7 +21,6 @@ experiment, end_event = experiment1()
 
 
 def make_system(chassis, motor, battery, n_modules, x):
-    #Builds a fresh edl_system with the given parts and design vector
     #x = [parachute diameter, wheel radius, chassis mass, d2, fuel mass]
     edl_system = define_edl_system()
     edl_system = define_chassis(edl_system, chassis)
@@ -36,9 +36,8 @@ def make_system(chassis, motor, battery, n_modules, x):
     return edl_system
 
 
-#PART 1: drive every combination on experiment1 and rank by rover time.
-#Fast setup for everyone: biggest wheel, smallest gear, lightest chassis.
-#Battery: fewest modules that cover the drive with 20% energy to spare.
+#part 1: drive every combination on experiment1 and rank them by rover time
+#Fast setup for everyone is biggest wheel, smallest gear, lightest chassis
 sweep = []
 for chassis in chassis:
     for motor in motors:
@@ -77,9 +76,8 @@ ok_rows.sort(key=lambda row: row[5])
 finalists = ok_rows[:4]
 
 
-#PART 2: for the 4 fastest, grid search parachute diameter and fuel mass (the landing).
-#A point only counts if it lands AND 5 kg more fuel also lands, so we never pick a
-#point right next to a crash.
+#part 2: for the 4 fastes do grid search on parachute diameter and fuel mass (the landing)
+#A point only counts if it lands AND 5 kg more fuel also lands
 d_values = np.arange(14.0, 19.01, 0.5)
 fuel_values = np.arange(100.0, 290.01, 5.0)
 

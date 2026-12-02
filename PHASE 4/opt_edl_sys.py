@@ -59,7 +59,7 @@ max_batt_energy_per_meter = edl_system['rover']['power_subsys']['battery']['capa
 bounds = Bounds([14, 0.2, 250, 0.05, 100], [19, 0.7, 800, 0.12, 290])
 
 # initial guess
-x0 = np.array([14.0, 0.70, 250.0, 0.050, 230.5]) 
+x0 = np.array([14.0, 0.70, 250.0, 0.050, 231]) 
 
 # lambda for the objective function
 obj_f = lambda x: obj_fun_time(x,edl_system,planet,mission_events,tmax,
