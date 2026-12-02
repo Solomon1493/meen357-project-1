@@ -1,31 +1,31 @@
 design,terrain,finished,time_rover,energy_used,capacity,battery_ok
-SLSQP 485.9,experiment1,True,357.3,374164,453600,True
-SLSQP 485.9,slopes x1.5,True,377.5,483685,453600,False
-SLSQP 485.9,slopes x2,True,401.2,613590,453600,False
-SLSQP 485.9,slopes x3,True,464.2,963457,453600,False
-SLSQP 485.9,reversed,True,357.0,372620,453600,True
-SLSQP 485.9,random 1,True,368.6,444451,453600,True
-SLSQP 485.9,random 2,True,348.2,329600,453600,True
-SLSQP 485.9,random 3,True,379.3,498582,453600,False
-SLSQP 485.9,random 4,True,366.8,430433,453600,True
-SLSQP 485.9,random 5,True,378.1,487508,453600,False
-DE 490.1,experiment1,True,354.4,376149,453600,True
-DE 490.1,slopes x1.5,True,374.9,487600,453600,False
-DE 490.1,slopes x2,True,399.2,620436,453600,False
-DE 490.1,slopes x3,True,464.3,982473,453600,False
-DE 490.1,reversed,True,354.1,374530,453600,True
-DE 490.1,random 1,True,366.0,448377,453600,True
-DE 490.1,random 2,True,345.2,330993,453600,True
-DE 490.1,random 3,True,376.8,502841,453600,False
-DE 490.1,random 4,True,364.1,433106,453600,True
-DE 490.1,random 5,True,375.5,491315,453600,False
-DE NiMH x10,experiment1,True,355.4,381485,648000,True
-DE NiMH x10,slopes x1.5,True,376.4,495545,648000,True
-DE NiMH x10,slopes x2,True,401.3,632024,648000,True
-DE NiMH x10,slopes x3,True,468.8,1007650,648000,False
-DE NiMH x10,reversed,True,355.1,379817,648000,True
-DE NiMH x10,random 1,True,367.4,455425,648000,True
-DE NiMH x10,random 2,True,346.0,335421,648000,True
-DE NiMH x10,random 3,True,378.3,511220,648000,True
-DE NiMH x10,random 4,True,365.3,439827,648000,True
-DE NiMH x10,random 5,True,377.0,499199,648000,True
+COBYLA speed x12,experiment1,True,358.6,381128,777600,True
+COBYLA speed x12,slopes x1.5,True,379.4,494018,777600,True
+COBYLA speed x12,slopes x2,True,403.9,628586,777600,True
+COBYLA speed x12,slopes x3,True,469.9,995497,777600,False
+COBYLA speed x12,reversed,True,358.3,379523,777600,True
+COBYLA speed x12,random 1,True,370.4,454081,777600,True
+COBYLA speed x12,random 2,True,349.3,335381,777600,True
+COBYLA speed x12,random 3,True,381.3,509470,777600,True
+COBYLA speed x12,random 4,True,368.4,438818,777600,True
+COBYLA speed x12,random 5,True,380.0,497777,777600,True
+COBYLA speed_he x12,experiment1,True,356.1,334839,777600,True
+COBYLA speed_he x12,slopes x1.5,True,377.4,435556,777600,True
+COBYLA speed_he x12,slopes x2,True,402.7,556389,777600,True
+COBYLA speed_he x12,slopes x3,True,471.9,891188,777600,False
+COBYLA speed_he x12,reversed,True,355.8,333361,777600,True
+COBYLA speed_he x12,random 1,True,368.3,400342,777600,True
+COBYLA speed_he x12,random 2,True,346.6,294253,777600,True
+COBYLA speed_he x12,random 3,True,379.4,449447,777600,True
+COBYLA speed_he x12,random 4,True,366.2,386387,777600,True
+COBYLA speed_he x12,random 5,True,378.0,438692,777600,True
+COBYLA NiMH x6,experiment1,True,354.1,325547,388800,True
+COBYLA NiMH x6,slopes x1.5,True,374.4,421713,388800,False
+COBYLA NiMH x6,slopes x2,True,398.5,536184,388800,False
+COBYLA NiMH x6,slopes x3,True,462.8,847176,388800,False
+COBYLA NiMH x6,reversed,True,353.8,324153,388800,True
+COBYLA NiMH x6,random 1,True,365.6,387456,388800,True
+COBYLA NiMH x6,random 2,True,344.9,286543,388800,True
+COBYLA NiMH x6,random 3,True,376.3,434844,388800,False
+COBYLA NiMH x6,random 4,True,363.7,374359,388800,True
+COBYLA NiMH x6,random 5,True,375.1,424959,388800,False
