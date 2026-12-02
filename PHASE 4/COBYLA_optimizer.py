@@ -11,9 +11,9 @@ METHOD = 'COBYLA'
 #Combinations to optimize: (chassis, motor, battery, number of modules)
 #Copied from finalists.csv (output of run_tests.py)
 CANDIDATES = [
-    ('magnesium', 'speed',    'LiFePO4', 5),
-    ('magnesium', 'speed',    'NiMH',    7),
-    ('magnesium', 'speed_he', 'NiMH',    6),
+    ('magnesium', 'speed',       'NiMH', 12),
+    ('magnesium', 'speed_he',    'NiMH', 12),
+    ('magnesium', 'speed_he',    'NiMH', 6),   #extra battery margin (terrain_test)
 ]
 
 #Starting points: [parachute diameter, wheel radius, chassis mass, d2, fuel mass]

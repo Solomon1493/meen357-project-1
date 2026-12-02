@@ -7,9 +7,9 @@ from define_experiment import *
 #Best designs from the optimizer CSVs: (label, chassis, motor, battery, n_modules, x)
 #x = [parachute diameter, wheel radius, chassis mass, d2, fuel mass]
 DESIGNS = [
-    ('SLSQP 485.9', 'magnesium', 'speed', 'LiFePO4', 5, [14.0058, 0.6843, 251.2103, 0.0501, 232.4361]),
-    ('DE 490.1',    'magnesium', 'speed', 'NiMH',    7, [14.769, 0.6977, 256.2928, 0.0503, 249.0985]),
-    ('DE NiMH x10', 'magnesium', 'speed', 'NiMH',   10, [14.769, 0.6977, 256.2928, 0.0503, 249.0985]),
+    ('COBYLA speed x12', 'magnesium', 'speed', 'NiMH',             12, [14.0058, 0.6843, 251.2103, 0.0501, 232.4361]),
+    ('COBYLA speed_he x12',    'magnesium', 'speed_he', 'NiMH',    12, [14.769, 0.6977, 256.2928, 0.0503, 249.0985]),
+    ('COBYLA NiMH x6', 'magnesium', 'speed_he', 'NiMH',             6, [14.769, 0.6977, 256.2928, 0.0503, 249.0985]),
 ]
 
 planet = define_planet()

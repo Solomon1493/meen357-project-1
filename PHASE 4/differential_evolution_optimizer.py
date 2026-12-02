@@ -11,9 +11,9 @@ METHOD = 'differential_evolution'
 #Combinations to optimize: (chassis, motor, battery, number of modules)
 #Copied from finalists.csv (output of run_tests.py)
 CANDIDATES = [
-    ('magnesium', 'speed',    'NiMH', 7),
-    ('magnesium', 'speed',    'NiMH',    9),
-    ('magnesium', 'speed', 'NiMH',    10),
+    ('magnesium', 'speed',       'NiMH', 12),
+    ('magnesium', 'speed_he',    'NiMH', 12),
+    ('magnesium', 'speed_he',    'NiMH', 6),   #extra battery margin (terrain_test)
 ]
 
 #Starting point: [parachute diameter, wheel radius, chassis mass, d2, fuel mass]
@@ -38,7 +38,7 @@ experiment, end_event = experiment1()
 
 def run_optimizer(obj_f, cons_f, x0):
     nonlinear_constraint = NonlinearConstraint(cons_f, -np.inf, 0) 
-    return differential_evolution(obj_f, bounds, constraints=nonlinear_constraint, popsize = 8, maxiter = 15, seed = 2, polish = False, x0=x0)
+    return differential_evolution(obj_f, bounds, constraints=nonlinear_constraint, popsize = 8, maxiter = 15, seed = 3, polish = False, x0=x0)
 
 
 OUT_FILE = f'results_{METHOD}.csv'
