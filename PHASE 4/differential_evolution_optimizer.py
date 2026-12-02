@@ -38,7 +38,7 @@ experiment, end_event = experiment1()
 
 def run_optimizer(obj_f, cons_f, x0):
     nonlinear_constraint = NonlinearConstraint(cons_f, -np.inf, 0) 
-    return differential_evolution(obj_f, bounds, constraints=nonlinear_constraint, popsize = 8, maxiter = 15, seed = 3, polish = False, x0=x0)
+    return differential_evolution(obj_f, bounds, constraints=nonlinear_constraint, popsize = 8, maxiter = 15, seed = 1, polish = False, x0=x0)
 
 
 OUT_FILE = f'results_{METHOD}.csv'

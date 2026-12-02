@@ -20,3 +20,5 @@ test,run_started,method,chassis,motor,battery,n_modules,start,D,r,m_chassis,d2,f
 4,2026-12-01 18:57,SLSQP,magnesium,speed,NiMH,12,2,14.7358,0.6687,256.0009,0.05,249.0849,418.2,False,132,39
 4,2026-12-01 18:57,SLSQP,magnesium,speed_he,NiMH,12,1,14.0,0.7,250.0,0.05,225.0,516.7,True,6,4
 4,2026-12-01 18:57,SLSQP,magnesium,speed_he,NiMH,12,2,14.56,0.6819,256.8616,0.05,249.1231,409.8,False,315,106
+4,2026-12-01 18:57,SLSQP,magnesium,speed_he,NiMH,6,1,14.0004,0.6997,250.5846,0.0501,235.2685,399.8,False,174,69
+4,2026-12-01 18:57,SLSQP,magnesium,speed_he,NiMH,6,2,14.406,0.6973,256.3174,0.0528,242.0205,436.7,False,168,57
